@@ -1,0 +1,182 @@
+@baseUrl = http://localhost:5188
+
+### 1. Create an active employee
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "department": "Engineering",
+  "salary": 45000,
+  "isActive": true
+}
+
+### 2. Create an inactive employee
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "Bob",
+  "department": "Finance",
+  "salary": 40000,
+  "isActive": false
+}
+
+### 3. Get all employees
+GET {{baseUrl}}/employees
+
+### 4. Get employee by ID
+GET {{baseUrl}}/employees/1
+
+### 5. Get active employees
+GET {{baseUrl}}/employees/active
+
+### 6. Update an employee
+PUT {{baseUrl}}/employees/1
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "department": "Engineering",
+  "salary": 50000,
+  "isActive": true
+}
+
+### 7. Delete an employee
+DELETE {{baseUrl}}/employees/2
+
+### 8. Verify the employee was deleted (expected 404)
+GET {{baseUrl}}/employees/2
+
+### 9. Test validation (expected 400)
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "",
+  "department": "Engineering",
+  "salary": 35000,
+  "isActive": true
+}
+
+### 10. Get all remaining employees
+GET {{baseUrl}}/employees
+
+
+
+
+### ------------------------
+### ------------------------
+### ------------------------
+### ------------------------
+### ------------------------
+### ------------------------
+### ------------------------
+
+
+### 1. Create a project for Alice
+POST http://localhost:5188/projects
+Content-Type: application/json
+
+{
+  "name": "Website Development",
+  "isCompleted": false,
+  "employeeId": 1
+}
+
+
+### 2. Create another project for Alice
+POST http://localhost:5188/projects
+Content-Type: application/json
+
+{
+  "name": "Mobile API",
+  "isCompleted": true,
+  "employeeId": 1
+}
+
+
+### 3. Create a project with a nonexistent employee
+POST http://localhost:5188/projects
+Content-Type: application/json
+
+{
+  "name": "Dashboard",
+  "isCompleted": false,
+  "employeeId": 999
+}
+
+
+### 4. Get a project with its employee
+GET http://localhost:5188/projects/1/with-employee
+
+
+### 5. Get an employee with all their projects
+GET http://localhost:5188/employees/1/with-projects
+
+
+### 6. Get a nonexistent project
+GET http://localhost:5188/projects/999/with-employee
+
+
+### 7. Get a nonexistent employee with projects
+GET http://localhost:5188/employees/999/with-projects
+
+
+
+
+
+
+
+
+
+
+
+### 1. Create C# skill
+POST http://localhost:5188/skills
+Content-Type: application/json
+
+{
+  "name": "C#"
+}
+
+
+### 2. Create SQL skill
+POST http://localhost:5188/skills
+Content-Type: application/json
+
+{
+  "name": "SQL"
+}
+
+
+### 3. Assign C# to Alice
+POST http://localhost:5188/employees/1/skills/1
+
+
+### 4. Assign SQL to Alice
+POST http://localhost:5188/employees/1/skills/2
+
+
+### 5. Get Alice with her skills
+GET http://localhost:5188/employees/1/with-skills
+
+
+### 6. Get C# with its employees
+GET http://localhost:5188/skills/1/with-employees
+
+
+### 7. Attempt to assign the same skill again
+POST http://localhost:5188/employees/1/skills/1
+
+
+### 8. Attempt to assign a nonexistent skill
+POST http://localhost:5188/employees/1/skills/999
+
+
+### 9. Attempt to assign a skill to a nonexistent employee
+POST http://localhost:5188/employees/999/skills/1
+
+
+### 10. Retrieve a nonexistent skill
+GET http://localhost:5188/skills/999/with-employees
