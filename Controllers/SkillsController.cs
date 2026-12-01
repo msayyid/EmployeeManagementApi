@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using Milestone10Practice4MixedPractice3.Models;
-using Milestone10Practice4MixedPractice3.Services;
+using EmployeeManagementApi.Models;
+using EmployeeManagementApi.Services;
 
-namespace Milestone10Practice4MixedPractice3.Controllers;
+namespace EmployeeManagementApi.Controllers;
 
 [ApiController]
 [Route("skills")]

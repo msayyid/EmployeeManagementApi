@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Components.Infrastructure;
 using Microsoft.EntityFrameworkCore; 
-using Milestone10Practice4MixedPractice3.Data;
-using Milestone10Practice4MixedPractice3.Models;
-using Milestone10Practice4MixedPractice3.Services;
+using EmployeeManagementApi.Data;
+using EmployeeManagementApi.Models;
+using EmployeeManagementApi.Services;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);

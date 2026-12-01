@@ -1,6 +1,6 @@
-using Milestone10Practice4MixedPractice3.Models;
+using EmployeeManagementApi.Models;
 
-namespace Milestone10Practice4MixedPractice3.Data;
+namespace EmployeeManagementApi.Data;
 using Microsoft.EntityFrameworkCore;
 
 public class AppDbContext : DbContext // inherit ef core functionality

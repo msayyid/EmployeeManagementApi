@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Milestone10Practice4MixedPractice3.Data;
+using EmployeeManagementApi.Data;
 
 #nullable disable
 
-namespace Milestone10Practice4MixedPractice3.Migrations
+namespace EmployeeManagementApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261129220347_AddProjects")]
@@ -19,7 +19,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Employee", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Employee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -44,7 +44,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
                     b.ToTable("Employees");
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Project", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Project", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -67,9 +67,9 @@ namespace Milestone10Practice4MixedPractice3.Migrations
                     b.ToTable("Projects");
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Project", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Project", b =>
                 {
-                    b.HasOne("Milestone10Practice4MixedPractice3.Models.Employee", "Employee")
+                    b.HasOne("EmployeeManagementApi.Models.Employee", "Employee")
                         .WithMany("Projects")
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -78,7 +78,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
                     b.Navigation("Employee");
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Employee", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Employee", b =>
                 {
                     b.Navigation("Projects");
                 });

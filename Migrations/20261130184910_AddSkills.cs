@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Milestone10Practice4MixedPractice3.Migrations
+namespace EmployeeManagementApi.Migrations
 {
     /// <inheritdoc />
     public partial class AddSkills : Migration

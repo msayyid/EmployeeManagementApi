@@ -1,4 +1,4 @@
-namespace Milestone10Practice4MixedPractice3.Models;
+namespace EmployeeManagementApi.Models;
 
 public class Project
 {

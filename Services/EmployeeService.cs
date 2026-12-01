@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Milestone10Practice4MixedPractice3.Data;
-using Milestone10Practice4MixedPractice3.Models;
+using EmployeeManagementApi.Data;
+using EmployeeManagementApi.Models;
 
-namespace Milestone10Practice4MixedPractice3.Services;
+namespace EmployeeManagementApi.Services;
 
 public class EmployeeService
 {

@@ -2,11 +2,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Milestone10Practice4MixedPractice3.Data;
+using EmployeeManagementApi.Data;
 
 #nullable disable
 
-namespace Milestone10Practice4MixedPractice3.Migrations
+namespace EmployeeManagementApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -31,7 +31,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
                     b.ToTable("EmployeeSkill");
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Employee", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Employee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -56,7 +56,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
                     b.ToTable("Employees");
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Project", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Project", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -79,7 +79,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
                     b.ToTable("Projects");
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Skill", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Skill", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -96,22 +96,22 @@ namespace Milestone10Practice4MixedPractice3.Migrations
 
             modelBuilder.Entity("EmployeeSkill", b =>
                 {
-                    b.HasOne("Milestone10Practice4MixedPractice3.Models.Employee", null)
+                    b.HasOne("EmployeeManagementApi.Models.Employee", null)
                         .WithMany()
                         .HasForeignKey("EmployeesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Milestone10Practice4MixedPractice3.Models.Skill", null)
+                    b.HasOne("EmployeeManagementApi.Models.Skill", null)
                         .WithMany()
                         .HasForeignKey("SkillsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Project", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Project", b =>
                 {
-                    b.HasOne("Milestone10Practice4MixedPractice3.Models.Employee", "Employee")
+                    b.HasOne("EmployeeManagementApi.Models.Employee", "Employee")
                         .WithMany("Projects")
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -120,7 +120,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
                     b.Navigation("Employee");
                 });
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Employee", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Employee", b =>
                 {
                     b.Navigation("Projects");
                 });

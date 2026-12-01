@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Milestone10Practice4MixedPractice3.Data;
+using EmployeeManagementApi.Data;
 
 #nullable disable
 
-namespace Milestone10Practice4MixedPractice3.Migrations
+namespace EmployeeManagementApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261128204625_InitialCreate")]
@@ -19,7 +19,7 @@ namespace Milestone10Practice4MixedPractice3.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice3.Models.Employee", b =>
+            modelBuilder.Entity("EmployeeManagementApi.Models.Employee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
